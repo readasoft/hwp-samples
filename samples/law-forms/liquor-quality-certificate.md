@@ -1,0 +1,5 @@
+> [형식 안내] 병합/중첩 표=HTML(`<table>` · 칸 글은 HTML)
+
+<!-- 1쪽 -->
+
+<table><tr><td colspan="3">[별지 제10호서식]</td></tr><tr><td></td><td rowspan="2">품 질 인 증<br>표 지</td><td></td></tr><tr><td></td><td></td></tr><tr><td colspan="3"><strong>Liquor Quality Certificate</strong><br>1. Certification No.:<br>2. Certification Period:<br>3. Company:<br>4. Representative:<br>5. Address of the Main Office:<br>Address of the Factory:<br>6. Type of Liquor(Application Article):<br>7. Product Name:<br>In line with Article 22 of the Act on Promotion of Korean Traditional Liquor Industries, We, hereby, certify the quality of the liquor.<br>YY / MM / DD<br>Declared by <span style="color:#5D5D5D">(signature or stamp)</span><br><strong>Head of Certification Organization</strong></td></tr><tr><td colspan="3">210mm×297mm[보존용지(1종) 120g/㎡]</td></tr></table>

@@ -1,0 +1,126 @@
+# Reada sample conversions: Korean HWP/HWPX to Markdown
+
+[한국어 설명은 아래에 있습니다](#한국어)
+
+This repository holds a few Korean word-processor documents (HWP 5 and HWPX) and the Markdown that [Reada](https://readasoft.com/en/) produced from them. It is here so you can open an original next to its output and judge the result yourself.
+
+It does not contain the converter. The engine is not open source. You can run it on your own files at readasoft.com.
+
+## What is in here
+
+```
+samples/
+  law-forms/   5 official forms attached to Korean statutes (HWP 5)
+  readasoft/   4 sample documents we wrote ourselves (HWP 5, HWPX)
+reports/
+  law-forms/   one checker report per document
+  readasoft/
+```
+
+Each original sits next to a `.md` file with the same name. The Markdown is the converter's output exactly as the site returned it on 2026-12-22, with nothing edited by hand.
+
+| File | What it is | Format | Pages | What to look at |
+|---|---|---|---|---|
+| law-forms/draft-document.hwp | 기안문, the standard draft form for government documents | HWP 5 | 1 | 11-column approval grid, merged cells, a table nested inside a cell |
+| law-forms/liquor-quality-certificate.hwp | Liquor Quality Certificate, an English-language form | HWP 5 | 1 | English text inside a merged-cell layout |
+| law-forms/labor-council-minutes.hwp | 노사협의회 회의록, minutes of a labor-management council | HWP 5 | 2 | Front and back pages, row and column spans |
+| law-forms/quotation.hwp | 견적서, a quotation form | HWP 5 | 1 | 8-column form with row spans |
+| law-forms/payroll-statement.hwp | 임직원 보수 일람표, a staff pay schedule | HWP 5 | 2 | Wide landscape table, a code table on the back page |
+| readasoft/math.hwpx | Practice math sheet | HWPX | 1 | Equations kept as equations, a simple table |
+| readasoft/plan.hwpx | Research plan | HWPX | 1 | Table with a bold header row, an equation in the text |
+| readasoft/news.hwp | Two-column newsletter | HWP 5 | 1 | Reading order across columns |
+| readasoft/report.hwp | Short report | HWP 5 | 1 | Numbered paragraphs, a simple table |
+
+HWP 3 (the 1990s format) is supported by the converter, but this set has no HWP 3 file yet.
+
+## Reading the output
+
+A few conventions show up in the Markdown:
+
+- When a file has tables or equations, `> [형식 안내] …` on the first line says which notation it uses.
+- `<!-- 1쪽 -->` marks where page 1 starts (쪽 means page). These are HTML comments, so they do not render.
+- Bold text outside tables, such as titles and headings, is written as `**…**`.
+- Simple tables become Markdown tables. Some of them start with an empty header row.
+- Tables with merged or nested cells become HTML `<table>`. Line breaks, bold and text color inside those cells are kept as HTML (`<br>`, `<strong>`, `<span style>`).
+- Equations are written inline as `$…$`.
+- `[쪽 나눔]` and `[단 나눔]` mark a page break and a column break in the original.
+
+## Where the originals come from
+
+The five forms in `law-forms/` were downloaded from the National Law Information Center (국가법령정보센터, law.go.kr). Each one is an attached form (별지 서식) of a ministerial ordinance. Under Article 7 of the Korean Copyright Act, statutes, ordinances and similar official texts are not protected works.
+
+| File | Statute (Korean name) | Form | Ordinance, effective date | law.go.kr form id |
+|---|---|---|---|---|
+| draft-document.hwp | 행정업무의 운영 및 혁신에 관한 규정 시행규칙 | 별지 제2호서식 | 행정안전부령 제408호, 2023-06-28 | 16123077 |
+| liquor-quality-certificate.hwp | 전통주 등의 산업진흥에 관한 법률 시행규칙 | 별지 제10호서식 | 농림축산식품부령 제768호, 2026-05-21 | 18148765 |
+| labor-council-minutes.hwp | 근로자참여 및 협력증진에 관한 법률 시행규칙 | 별지 제3호서식 | 고용노동부령 제381호, 2023-06-08 | 15498719 |
+| quotation.hwp | 식물신품종 보호법 시행규칙 | 별지 제16호서식 | 농림축산식품부령 제277호, 2017-07-12 | 6981788 |
+| payroll-statement.hwp | 사회복지법인 및 사회복지시설 재무·회계 규칙 | 별지 제4호의2서식 | 보건복지부령 제928호, 2023-01-01 | 15143419 |
+
+The four files in `readasoft/` were written by us as samples. Their contents and figures are made up.
+
+## Try it on your own files
+
+- Convert: https://readasoft.com/demo.html. Up to 5 pages without signing up, up to 300 pages with a free account. Files are deleted when the conversion finishes.
+- Output formats on the site: Markdown, JSON, HTML, XML, LaTeX. This repository only carries Markdown.
+
+## Checker reports
+
+`reports/` has one report per document, made with the free check at https://readasoft.com/audit.html on 2026-12-22. The checker is built separately from the converter: it reads the original file as the answer key and measures, document by document, characters that could not be read, were missed or are wrong, table cells that were dropped, changes in meaning (cell placement, merges, reading order, lists) and broken table rows. Every report also lists what it does not measure yet, such as what an equation means or where some cells sit. A 0 next to those items means "not measured", not "none". Checker fingerprint: 862d024e7c116319.
+
+Result for this set: 9 of 9 documents with no defects found.
+
+## License
+
+- `law-forms/` originals: not protected under Article 7 of the Korean Copyright Act (see the table above).
+- `readasoft/` originals, all `.md` outputs and this README: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), ReadaSoft.
+
+## Contact
+
+saemi@readasoft.com
+
+---
+
+## 한국어
+
+이 저장소에는 한글 문서(HWP 5, HWPX) 몇 개와, 리다(readasoft.com)가 그 문서를 변환한 Markdown이 들어 있습니다. 원본과 결과를 나란히 열어 보고 직접 판단하실 수 있게 올려 두었습니다.
+
+변환 엔진 코드는 들어 있지 않습니다. 엔진은 공개하지 않으며, 내 파일은 readasoft.com에서 변환해 보실 수 있습니다.
+
+### 들어 있는 것
+
+- `samples/law-forms/`: 법령 별지 서식 5건(HWP 5). 기안문, 영문 품질인증표지, 노사협의회 회의록, 견적서, 임직원 보수 일람표입니다. 병합된 칸이 많은 서식 위주로 골랐습니다.
+- `samples/readasoft/`: 리다소프트가 견본으로 지은 문서 4건(HWP 5, HWPX). 수식, 2단 편집, 표가 들어 있고 내용과 수치는 지어낸 것입니다.
+- `reports/`: 문서마다 검증 리포트가 하나씩 있습니다.
+
+원본 옆에 같은 이름의 `.md`가 있습니다. 2026-12-22에 사이트가 돌려준 결과를 손대지 않고 그대로 담았습니다. 구형 HWP 3도 변환하지만 이 묶음에는 아직 HWP 3 파일이 없습니다.
+
+### 결과 읽는 법
+
+- 표나 수식이 있는 파일은 첫 줄 `> [형식 안내] …`에 어떤 꼴로 적었는지 나옵니다.
+- `<!-- 1쪽 -->`은 쪽이 시작하는 자리입니다. HTML 주석이라 화면에는 보이지 않습니다.
+- 표 밖의 굵은 글씨(제목, 소제목 등)는 `**…**`로 적습니다.
+- 단순한 표는 Markdown 표로 적습니다. 일부 표는 맨 위에 빈 머리 행이 붙습니다.
+- 병합되거나 겹친 표는 HTML `<table>`로 적고, 그 칸 안의 줄바꿈과 굵은 글씨, 글자 색은 HTML(`<br>`, `<strong>`, `<span style>`)로 남깁니다.
+- 수식은 `$…$` 꼴로 본문 안에 남깁니다.
+- `[쪽 나눔]`, `[단 나눔]`은 원본의 쪽 나눔과 단 나눔 자리입니다.
+
+### 원본 출처
+
+`law-forms/`의 5건은 국가법령정보센터(law.go.kr)에서 받은 부령의 별지 서식입니다. 저작권법 제7조에 따라 법령·고시 등은 보호받는 저작물이 아닙니다. 법령 이름과 공포 번호, 시행일, 서식 번호는 위 영문 표에 적어 두었습니다.
+
+### 직접 해 보기
+
+https://readasoft.com/demo.html 에서 가입 없이 5페이지, 가입하면 300페이지까지 무료로 변환해 보실 수 있습니다. 올린 파일은 변환이 끝나면 바로 지웁니다.
+
+### 검증 리포트
+
+`reports/`에 문서마다 리포트가 하나씩 있습니다. readasoft.com 무료 점검(audit.html)으로 2026-12-22에 만들었습니다. 검증기는 변환기와 따로 만들었고, 원본 파일을 정답지로 놓고 못 읽은 글자, 놓친 글자, 잘못 옮긴 글자, 빠진 표 칸, 뜻이 달라진 곳(칸 위치·병합·읽는 차례·목록), 깨진 표 행을 문서마다 측정합니다. 수식의 뜻이나 일부 칸의 자리처럼 아직 재지 않는 항목은 리포트마다 따로 적어 두었습니다. 그 항목의 0은 「없음」이 아니라 「재지 않음」이라는 뜻입니다. 검증 도구 지문: 862d024e7c116319.
+
+이번 묶음 결과: 9건 모두 오류가 나오지 않았습니다.
+
+### 이용 조건
+
+`law-forms/` 원본은 저작권법 제7조의 비보호 저작물입니다. `readasoft/` 원본과 모든 `.md` 결과, 이 설명서는 CC BY 4.0(리다소프트)입니다.
+
+문의: saemi@readasoft.com
