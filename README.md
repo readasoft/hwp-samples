@@ -79,6 +79,8 @@ The four files in `readasoft/` were written by us as samples. Their contents and
 
 `reports/` has one report per document, made with the free check at [readasoft.com/audit.html](https://readasoft.com/audit.html?ref=gh) on 2026-12-22 and 2026-12-23. The checker is built separately from the converter: it reads the original file as the answer key and measures, document by document, characters that could not be read, were missed or are wrong, table cells that were dropped, changes in meaning (cell placement, merges, reading order, lists) and broken table rows. Every report also lists what it does not measure yet, such as what an equation means or where some cells sit. A 0 next to those items means "not measured", not "none". Checker fingerprint: 862d024e7c116319.
 
+The reports are in Korean. [reports/README.md](reports/README.md) goes through one of them in English, line by line.
+
 Result for this set: 14 of 14 documents with no defects found.
 
 ## License
