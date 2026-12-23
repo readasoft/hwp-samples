@@ -16,7 +16,7 @@ A report has no text from the document and no file name in it. A document appear
 |---|---|---|
 | 무료 점검 리포트 | Free check report (the title) | |
 | 검증한 날 | Date of the check | 2026-12-23 |
-| 검증 도구 지문 | Fingerprint of the checker. Reports with the same value were made by the same version of the checker. | 862d024e7c116319 |
+| 검증 도구 지문 | Fingerprint of the checker. Reports with the same value were made by the same version of the checker. | ebf0e3cfc8c56372 |
 | 받은 문서 | Documents received | 1 |
 | 잰 문서 | Documents measured | 1 |
 | 오류 없는 문서 | Documents with no errors found | 1 |

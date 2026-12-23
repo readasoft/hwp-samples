@@ -10,14 +10,14 @@ It does not contain the converter. The engine is not open source. You can run it
 
 ```
 samples/
-  law-forms/   10 official forms attached to Korean statutes (HWP 5)
+  law-forms/   15 official forms attached to Korean statutes (HWP 5)
   readasoft/   4 sample documents we wrote ourselves (HWP 5, HWPX)
 reports/
   law-forms/   one checker report per document
   readasoft/
 ```
 
-Each original sits next to a `.md` file with the same name. The Markdown is the converter's output exactly as the site returned it, with nothing edited by hand (2026-12-22 for the first nine documents, 2026-12-23 for the five forms added later).
+Each original sits next to a `.md` file with the same name. The Markdown is the converter's output exactly as the site returned it, with nothing edited by hand. When the converter changes we re-run the whole set; the last run was 2026-12-23.
 
 | File | What it is | Format | Pages | What to look at |
 |---|---|---|---|---|
@@ -31,6 +31,11 @@ Each original sits next to a `.md` file with the same name. The Markdown is the 
 | law-forms/public-notice.hwp | 자전거 이용 활성화계획 공고, a public notice form | HWP 5 | 1 | 21-column plan table with two header rows |
 | law-forms/employment-certificate.hwp | 재직증명서, a certificate of employment | HWP 5 | 1 | Small tables nested inside a cell |
 | law-forms/cooperative-annual-report.hwp | 사회적협동조합 사업결과 보고서, an annual report form for social cooperatives | HWP 5 | 4 | Four pages of 16-column grids with many merged cells |
+| law-forms/appeal-correction.hwp | 심판청구 보정서, a correction filing in an administrative appeal | HWP 5 | 1 | Filing form with a nested table and a process-flow strip at the bottom |
+| law-forms/tax-appeal-reply.hwp | 조세심판청구에 대한 답변서 제출, a tax office's cover reply to a tax appeal | HWP 5 | 1 | Official letter laid out on a 21-column grid, bracket checkboxes, an attachment list |
+| law-forms/rnd-agreement.hwp | 국가연구개발사업 협약서, the agreement form for national R&D projects | HWP 5 | 9 | 27 tables over nine pages: budget grids by year and funding source, signature blocks, nested tables |
+| law-forms/disclosure-status.hwp | 정보공개 운영실태, a yearly statistics form on information disclosure | HWP 5 | 2 | Statistics grids up to 27 columns wide with multi-level headers |
+| law-forms/goods-purchase-contract.hwp | 물품구매표준계약서, the standard goods purchase contract for government procurement | HWP 5 | 1 | Vertical labels in spanning cells, amount lines, a signature block |
 | readasoft/math.hwpx | Practice math sheet | HWPX | 1 | Equations kept as equations, a simple table |
 | readasoft/plan.hwpx | Research plan | HWPX | 1 | Table with a bold header row, an equation in the text |
 | readasoft/news.hwp | Two-column newsletter | HWP 5 | 1 | Reading order across columns |
@@ -53,7 +58,7 @@ A few conventions show up in the Markdown:
 
 ## Where the originals come from
 
-The ten forms in `law-forms/` were downloaded from the National Law Information Center (국가법령정보센터, law.go.kr). Each one is an attached form (별지 서식) of a ministerial or prime-ministerial ordinance. Under Article 7 of the Korean Copyright Act, statutes, ordinances and similar official texts are not protected works.
+The fifteen forms in `law-forms/` were downloaded from the National Law Information Center (국가법령정보센터, law.go.kr). Each one is an attached form (별지 서식) of a ministerial or prime-ministerial ordinance. Under Article 7 of the Korean Copyright Act, statutes, ordinances and similar official texts are not protected works.
 
 | File | Statute (Korean name) | Form | Ordinance, effective date | law.go.kr form id |
 |---|---|---|---|---|
@@ -67,6 +72,11 @@ The ten forms in `law-forms/` were downloaded from the National Law Information 
 | public-notice.hwp | 자전거 이용 활성화에 관한 법률 시행규칙 | 별지 제1호서식 | 행정안전부령 제586호, 2025-10-31 | 17713079 |
 | employment-certificate.hwp | 지방공무원 인사기록ㆍ통계 및 인사사무 처리 규칙 | 별지 제28호서식 | 행정안전부령 제306호, 2022-01-13 | 14145101 |
 | cooperative-annual-report.hwp | 협동조합 기본법 시행규칙 | 별지 제24호서식 | 총리령 제2123호, 2026-06-24 | 18216713 |
+| appeal-correction.hwp | 행정심판법 시행규칙 | 별지 제36호서식 | 총리령 제2121호, 2026-06-16 | 18193903 |
+| tax-appeal-reply.hwp | 국세기본법 시행규칙 | 별지 제36호서식 | 재정경제부령 제18호, 2026-03-20 | 18068073 |
+| rnd-agreement.hwp | 국가연구개발혁신법 시행규칙 | 별지 제2호서식 | 과학기술정보통신부령 제173호, 2026-08-20 | 18390241 |
+| disclosure-status.hwp | 공공기관의 정보공개에 관한 법률 시행규칙 | 별지 제12호서식 | 행정안전부령 제576호, 2025-09-19 | 17619611 |
+| goods-purchase-contract.hwp | 국가를 당사자로 하는 계약에 관한 법률 시행규칙 | 별지 제8호서식 | 재정경제부령 제59호, 2026-12-10 | 18687661 |
 
 The four files in `readasoft/` were written by us as samples. Their contents and figures are made up.
 
@@ -77,11 +87,11 @@ The four files in `readasoft/` were written by us as samples. Their contents and
 
 ## Checker reports
 
-`reports/` has one report per document, made with the free check at [readasoft.com/audit.html](https://readasoft.com/audit.html?ref=gh) on 2026-12-22 and 2026-12-23. The checker is built separately from the converter: it reads the original file as the answer key and measures, document by document, characters that could not be read, were missed or are wrong, table cells that were dropped, changes in meaning (cell placement, merges, reading order, lists) and broken table rows. Every report also lists what it does not measure yet, such as what an equation means or where some cells sit. A 0 next to those items means "not measured", not "none". Checker fingerprint: 862d024e7c116319.
+`reports/` has one report per document, made with the free check at [readasoft.com/audit.html](https://readasoft.com/audit.html?ref=gh) on 2026-12-23. The checker is built separately from the converter: it reads the original file as the answer key and measures, document by document, characters that could not be read, were missed or are wrong, table cells that were dropped, changes in meaning (cell placement, merges, reading order, lists) and broken table rows. Every report also lists what it does not measure yet, such as what an equation means or where some cells sit. A 0 next to those items means "not measured", not "none". Checker fingerprint: ebf0e3cfc8c56372.
 
 The reports are in Korean. [reports/README.md](reports/README.md) goes through one of them in English, line by line.
 
-Result for this set: 14 of 14 documents with no defects found.
+Result for this set: 19 of 19 documents with no defects found.
 
 ## License
 
@@ -91,6 +101,8 @@ Result for this set: 14 of 14 documents with no defects found.
 ## Contact
 
 saemi@readasoft.com
+
+If your pipeline has to read a batch of HWP files, mail us a few of them. We send back the Markdown and a checker report for each, free of charge.
 
 ---
 
@@ -102,11 +114,11 @@ saemi@readasoft.com
 
 ### 들어 있는 것
 
-- `samples/law-forms/`: 법령 별지 서식 10건(HWP 5). 기안문, 영문 품질인증표지, 노사협의회 회의록, 견적서, 임직원 보수 일람표에 더해, 용역표준계약서, 일반중개계약서, 공고, 재직증명서, 사회적협동조합 사업결과 보고서가 있습니다. 병합된 칸이 많은 서식 위주로 골랐습니다.
+- `samples/law-forms/`: 법령 별지 서식 15건(HWP 5). 기안문, 영문 품질인증표지, 노사협의회 회의록, 견적서, 임직원 보수 일람표에 더해, 용역표준계약서, 일반중개계약서, 공고, 재직증명서, 사회적협동조합 사업결과 보고서가 있고, 2026-12-23에 심판청구 보정서, 조세심판청구 답변서, 국가연구개발사업 협약서, 정보공개 운영실태, 물품구매표준계약서를 더했습니다. 병합된 칸이 많은 서식 위주로 골랐습니다.
 - `samples/readasoft/`: 리다소프트가 견본으로 지은 문서 4건(HWP 5, HWPX). 수식, 2단 편집, 표가 들어 있고 내용과 수치는 지어낸 것입니다.
 - `reports/`: 문서마다 검증 리포트가 하나씩 있습니다.
 
-원본 옆에 같은 이름의 `.md`가 있습니다. 사이트가 돌려준 결과를 손대지 않고 그대로 담았습니다(처음 9건은 2026-12-22, 나중에 더한 서식 5건은 2026-12-23). 구형 HWP 3도 변환하지만 이 묶음에는 아직 HWP 3 파일이 없습니다.
+원본 옆에 같은 이름의 `.md`가 있습니다. 사이트가 돌려준 결과를 손대지 않고 그대로 담았습니다. 변환기가 바뀌면 묶음 전체를 다시 변환하며, 마지막으로 변환한 날은 2026-12-23입니다. 구형 HWP 3도 변환하지만 이 묶음에는 아직 HWP 3 파일이 없습니다.
 
 ### 결과 읽는 법
 
@@ -121,7 +133,7 @@ saemi@readasoft.com
 
 ### 원본 출처
 
-`law-forms/`의 10건은 국가법령정보센터(law.go.kr)에서 받은 부령과 총리령의 별지 서식입니다. 저작권법 제7조에 따라 법령·고시 등은 보호받는 저작물이 아닙니다. 법령 이름과 공포 번호, 시행일, 서식 번호는 위 영문 표에 적어 두었습니다.
+`law-forms/`의 15건은 국가법령정보센터(law.go.kr)에서 받은 부령과 총리령의 별지 서식입니다. 저작권법 제7조에 따라 법령·고시 등은 보호받는 저작물이 아닙니다. 법령 이름과 공포 번호, 시행일, 서식 번호는 위 영문 표에 적어 두었습니다.
 
 ### 직접 해 보기
 
@@ -129,12 +141,14 @@ saemi@readasoft.com
 
 ### 검증 리포트
 
-`reports/`에 문서마다 리포트가 하나씩 있습니다. [readasoft.com 무료 점검](https://readasoft.com/audit.html?ref=gh)으로 2026-12-22와 2026-12-23에 만들었습니다. 검증기는 변환기와 따로 만들었고, 원본 파일을 정답지로 놓고 못 읽은 글자, 놓친 글자, 잘못 옮긴 글자, 빠진 표 칸, 뜻이 달라진 곳(칸 위치·병합·읽는 차례·목록), 깨진 표 행을 문서마다 측정합니다. 수식의 뜻이나 일부 칸의 자리처럼 아직 재지 않는 항목은 리포트마다 따로 적어 두었습니다. 그 항목의 0은 「없음」이 아니라 「재지 않음」이라는 뜻입니다. 검증 도구 지문: 862d024e7c116319.
+`reports/`에 문서마다 리포트가 하나씩 있습니다. [readasoft.com 무료 점검](https://readasoft.com/audit.html?ref=gh)으로 2026-12-23에 만들었습니다. 검증기는 변환기와 따로 만들었고, 원본 파일을 정답지로 놓고 못 읽은 글자, 놓친 글자, 잘못 옮긴 글자, 빠진 표 칸, 뜻이 달라진 곳(칸 위치·병합·읽는 차례·목록), 깨진 표 행을 문서마다 측정합니다. 수식의 뜻이나 일부 칸의 자리처럼 아직 재지 않는 항목은 리포트마다 따로 적어 두었습니다. 그 항목의 0은 「없음」이 아니라 「재지 않음」이라는 뜻입니다. 검증 도구 지문: ebf0e3cfc8c56372.
 
-이번 묶음 결과: 14건 모두 오류가 나오지 않았습니다.
+이번 묶음 결과: 19건 모두 오류가 나오지 않았습니다.
 
 ### 이용 조건
 
 `law-forms/` 원본은 저작권법 제7조의 비보호 저작물입니다. `readasoft/` 원본과 모든 `.md` 결과, 이 설명서는 CC BY 4.0(리다소프트)입니다.
 
 문의: saemi@readasoft.com
+
+AI에 넣어야 할 한글 문서 묶음이 있으시면 몇 개만 메일로 보내 주십시오. 문서마다 변환 결과와 검증 리포트를 무료로 돌려드립니다.
