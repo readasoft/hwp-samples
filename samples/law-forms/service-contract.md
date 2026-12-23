@@ -1,0 +1,9 @@
+> [형식 안내] 병합/중첩 표=HTML(`<table>` · 칸 글은 HTML)
+
+<!-- 1쪽 -->
+
+<table><tr><td colspan="5">■ 국가를 당사자로 하는 계약에 관한 법률 시행규칙 [별지 제9호서식] <span style="color:#0000FF">&lt;개정 2021. 7. 6.&gt;</span></td><td>(앞쪽)</td></tr><tr><td rowspan="2" colspan="4">용역표준계약서</td><td colspan="2">계약번호 제 호</td></tr><tr><td colspan="2">공고번호 제 호</td></tr><tr><td rowspan="2"><code>[세로쓰기]</code> 계약자</td><td>발주처</td><td colspan="4">○○부(처, 청)중앙관서의 장 또는 계약담당공무원 성명</td></tr><tr><td>계약상대자</td><td colspan="4">·상호 또는 법인명칭 ·법인등록번호<br>·주소 ·전화번호<br>·대표자</td></tr><tr><td rowspan="8"><code>[세로쓰기]</code> 계약내용</td><td>용역명</td><td colspan="4"></td></tr><tr><td>계약금액</td><td colspan="4">금 원정(￦ )</td></tr><tr><td>총용역부기금액</td><td colspan="4">금 원정(￦ )</td></tr><tr><td>계약보증금</td><td colspan="4">금 원정(￦ )</td></tr><tr><td>지체상금률</td><td colspan="4">%</td></tr><tr><td>계약기간</td><td colspan="4">. . . ~ . . .</td></tr><tr><td>위치</td><td colspan="4"></td></tr><tr><td>기타사항</td><td colspan="4"></td></tr><tr><td colspan="6">중앙관서의 장(계약담당공무원)과 계약상대자는 상호 대등한 입장에서 붙임의 계약문서에 의하여 위의 용역에 대한 도급계약을 체결하고 신의에 따라 성실히 계약상의 의무를 이행할 것을 확약하며, 이 계약의 증거로서 계약서를 작성하여 당사자가 기명날인한 후 각각 1통씩 보관한다.<br>붙임서류 : 1. 용역입찰유의서 1부<br>2. 용역계약일반조건 1부<br>3. 용역계약특수조건 1부<br>4. 과업내용서 1부<br>5. 산출내역서 1부<br>. . .</td></tr><tr><td colspan="4">중앙관서의 장 또는</td><td rowspan="2" colspan="2">(인)</td></tr><tr><td colspan="4">계약담당공무원</td></tr><tr><td colspan="6">계약상대자 (인)</td></tr><tr><td colspan="3">22221-20921보<br>95.6.30 승인</td><td colspan="3">210mm×297mm<br>(백상지 80g/㎡)</td></tr></table>
+
+<!-- 2쪽 -->
+
+<table><tr><td colspan="4">(뒤쪽)</td></tr><tr><td colspan="4">용역내역서</td></tr><tr><td>용역명</td><td colspan="2">규격ㆍ단위 또는 세부사항</td><td>금액</td></tr><tr><td></td><td colspan="2"></td><td></td></tr><tr><td colspan="2">22221-20922일<br>95.6.30 승인</td><td colspan="2">210mm×297mm<br>(백상지 80g/㎡)</td></tr></table>
