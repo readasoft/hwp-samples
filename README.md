@@ -2,9 +2,9 @@
 
 [한국어 설명은 아래에 있습니다](#한국어)
 
-This repository holds a few Korean word-processor documents (HWP 5 and HWPX) and the Markdown that [Reada](https://readasoft.com/en/) produced from them. It is here so you can open an original next to its output and judge the result yourself.
+This repository holds a few Korean word-processor documents (HWP 5 and HWPX) and the Markdown that [Reada](https://readasoft.com/en/?ref=gh) produced from them. It is here so you can open an original next to its output and judge the result yourself.
 
-It does not contain the converter. The engine is not open source. You can run it on your own files at readasoft.com.
+It does not contain the converter. The engine is not open source. You can run it on your own files at [readasoft.com](https://readasoft.com/en/?ref=gh).
 
 ## What is in here
 
@@ -61,12 +61,12 @@ The four files in `readasoft/` were written by us as samples. Their contents and
 
 ## Try it on your own files
 
-- Convert: https://readasoft.com/demo.html. Up to 5 pages without signing up, up to 300 pages with a free account. Files are deleted when the conversion finishes.
+- Convert: [readasoft.com/demo.html](https://readasoft.com/demo.html?ref=gh). Up to 5 pages without signing up, up to 300 pages with a free account. Files are deleted when the conversion finishes.
 - Output formats on the site: Markdown, JSON, HTML, XML, LaTeX. This repository only carries Markdown.
 
 ## Checker reports
 
-`reports/` has one report per document, made with the free check at https://readasoft.com/audit.html on 2026-12-22. The checker is built separately from the converter: it reads the original file as the answer key and measures, document by document, characters that could not be read, were missed or are wrong, table cells that were dropped, changes in meaning (cell placement, merges, reading order, lists) and broken table rows. Every report also lists what it does not measure yet, such as what an equation means or where some cells sit. A 0 next to those items means "not measured", not "none". Checker fingerprint: 862d024e7c116319.
+`reports/` has one report per document, made with the free check at [readasoft.com/audit.html](https://readasoft.com/audit.html?ref=gh) on 2026-12-22. The checker is built separately from the converter: it reads the original file as the answer key and measures, document by document, characters that could not be read, were missed or are wrong, table cells that were dropped, changes in meaning (cell placement, merges, reading order, lists) and broken table rows. Every report also lists what it does not measure yet, such as what an equation means or where some cells sit. A 0 next to those items means "not measured", not "none". Checker fingerprint: 862d024e7c116319.
 
 Result for this set: 9 of 9 documents with no defects found.
 
@@ -83,9 +83,9 @@ saemi@readasoft.com
 
 ## 한국어
 
-이 저장소에는 한글 문서(HWP 5, HWPX) 몇 개와, 리다(readasoft.com)가 그 문서를 변환한 Markdown이 들어 있습니다. 원본과 결과를 나란히 열어 보고 직접 판단하실 수 있게 올려 두었습니다.
+이 저장소에는 한글 문서(HWP 5, HWPX) 몇 개와, 리다([readasoft.com](https://readasoft.com/?ref=gh))가 그 문서를 변환한 Markdown이 들어 있습니다. 원본과 결과를 나란히 열어 보고 직접 판단하실 수 있게 올려 두었습니다.
 
-변환 엔진 코드는 들어 있지 않습니다. 엔진은 공개하지 않으며, 내 파일은 readasoft.com에서 변환해 보실 수 있습니다.
+변환 엔진 코드는 들어 있지 않습니다. 엔진은 공개하지 않으며, 내 파일은 [readasoft.com](https://readasoft.com/?ref=gh)에서 변환해 보실 수 있습니다.
 
 ### 들어 있는 것
 
@@ -111,11 +111,11 @@ saemi@readasoft.com
 
 ### 직접 해 보기
 
-https://readasoft.com/demo.html 에서 가입 없이 5페이지, 가입하면 300페이지까지 무료로 변환해 보실 수 있습니다. 올린 파일은 변환이 끝나면 바로 지웁니다.
+[readasoft.com/demo.html](https://readasoft.com/demo.html?ref=gh) 에서 가입 없이 5페이지, 가입하면 300페이지까지 무료로 변환해 보실 수 있습니다. 올린 파일은 변환이 끝나면 바로 지웁니다.
 
 ### 검증 리포트
 
-`reports/`에 문서마다 리포트가 하나씩 있습니다. readasoft.com 무료 점검(audit.html)으로 2026-12-22에 만들었습니다. 검증기는 변환기와 따로 만들었고, 원본 파일을 정답지로 놓고 못 읽은 글자, 놓친 글자, 잘못 옮긴 글자, 빠진 표 칸, 뜻이 달라진 곳(칸 위치·병합·읽는 차례·목록), 깨진 표 행을 문서마다 측정합니다. 수식의 뜻이나 일부 칸의 자리처럼 아직 재지 않는 항목은 리포트마다 따로 적어 두었습니다. 그 항목의 0은 「없음」이 아니라 「재지 않음」이라는 뜻입니다. 검증 도구 지문: 862d024e7c116319.
+`reports/`에 문서마다 리포트가 하나씩 있습니다. [readasoft.com 무료 점검](https://readasoft.com/audit.html?ref=gh)으로 2026-12-22에 만들었습니다. 검증기는 변환기와 따로 만들었고, 원본 파일을 정답지로 놓고 못 읽은 글자, 놓친 글자, 잘못 옮긴 글자, 빠진 표 칸, 뜻이 달라진 곳(칸 위치·병합·읽는 차례·목록), 깨진 표 행을 문서마다 측정합니다. 수식의 뜻이나 일부 칸의 자리처럼 아직 재지 않는 항목은 리포트마다 따로 적어 두었습니다. 그 항목의 0은 「없음」이 아니라 「재지 않음」이라는 뜻입니다. 검증 도구 지문: 862d024e7c116319.
 
 이번 묶음 결과: 9건 모두 오류가 나오지 않았습니다.
 
