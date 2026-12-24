@@ -1,184 +1,121 @@
-# Reada sample conversions: Korean HWP/HWPX to Markdown
+# 한글 파일(HWP, HWPX) 마크다운 변환 샘플
 
-[한국어 설명은 아래에 있습니다](#한국어)
+[English](README.en.md)
 
-This repository holds a few Korean word-processor documents (HWP 5 and HWPX) and the Markdown that [Reada](https://readasoft.com/en/?ref=gh) produced from them. It is here so you can open an original next to its output and judge the result yourself. Equations typed in the file come out as [LaTeX](#equations).
+한글 파일을 AI에 올렸더니 표가 흐트러지거나 수식이 사라진 적이 있으십니까? 이 저장소에는 한글 문서(HWP, HWPX)를 마크다운(Markdown)으로 변환한 샘플 24건이 있습니다. 공소장, 계약서, 기안문, 감사보고서처럼 실무에서 사용하는 서식의 원본과 변환 결과, 원본과 대조한 검증 리포트를 나란히 열어 비교하실 수 있습니다.
 
-It does not contain the converter. The engine is not open source. You can run it on your own files at [readasoft.com](https://readasoft.com/en/?ref=gh).
+변환에는 [리다](https://readasoft.com/?ref=gh)를 사용했습니다. 리다는 한글(HWP) 문서를 AI가 쓸 수 있는 데이터로 변환하고, 원본과 대조해 검증까지 해 드리는 서비스입니다. 병합된 셀이 있는 표는 HTML 표로, 한글 수식은 [LaTeX로 변환](#한글-수식을-latex로-변환)합니다.
 
-## What is in here
+**내 한글 파일도 [가입 없이 5페이지까지 무료로 변환](https://readasoft.com/demo.html?ref=gh)해 보실 수 있습니다.** 변환 엔진의 소스 코드는 공개하지 않으며, 이 저장소에도 포함되어 있지 않습니다.
 
-```
-samples/
-  law-forms/   20 official forms attached to Korean statutes (HWP 5)
-  readasoft/   4 sample documents we wrote ourselves (HWP 5, HWPX)
-reports/
-  law-forms/   one checker report per document
-  readasoft/
-```
+## 샘플 문서
 
-Each original sits next to a `.md` file with the same name. The Markdown is the converter's output exactly as the site returned it, with nothing edited by hand. When the converter changes we re-run the whole set; the last run was 2026-12-24.
+### 법령 서식과 별표 20건
 
-| File | What it is | Format | Pages | What to look at |
+| 문서 | 형식 | 페이지 | 살펴볼 부분 | 열어 보기 |
 |---|---|---|---|---|
-| law-forms/draft-document.hwp | 기안문, the standard draft form for government documents | HWP 5 | 1 | 11-column approval grid, merged cells, a table nested inside a cell |
-| law-forms/liquor-quality-certificate.hwp | Liquor Quality Certificate, an English-language form | HWP 5 | 1 | English text inside a merged-cell layout |
-| law-forms/labor-council-minutes.hwp | 노사협의회 회의록, minutes of a labor-management council | HWP 5 | 2 | Front and back pages, row and column spans |
-| law-forms/quotation.hwp | 견적서, a quotation form | HWP 5 | 1 | 8-column form with row spans |
-| law-forms/payroll-statement.hwp | 임직원 보수 일람표, a staff pay schedule | HWP 5 | 2 | Wide landscape table, a code table on the back page |
-| law-forms/service-contract.hwp | 용역표준계약서, the standard service contract for government procurement | HWP 5 | 2 | Vertical labels in spanning cells, a signature block, a cost sheet on the back page |
-| law-forms/brokerage-contract.hwp | 일반중개계약서, a real-estate brokerage agreement | HWP 5 | 2 | Contract clauses as running text inside a table, checkbox lines, two forms on the back page |
-| law-forms/public-notice.hwp | 자전거 이용 활성화계획 공고, a public notice form | HWP 5 | 1 | 21-column plan table with two header rows |
-| law-forms/employment-certificate.hwp | 재직증명서, a certificate of employment | HWP 5 | 1 | Small tables nested inside a cell |
-| law-forms/cooperative-annual-report.hwp | 사회적협동조합 사업결과 보고서, an annual report form for social cooperatives | HWP 5 | 4 | Four pages of 16-column grids with many merged cells |
-| law-forms/appeal-correction.hwp | 심판청구 보정서, a correction filing in an administrative appeal | HWP 5 | 1 | Filing form with a nested table and a process-flow strip at the bottom |
-| law-forms/tax-appeal-reply.hwp | 조세심판청구에 대한 답변서 제출, a tax office's cover reply to a tax appeal | HWP 5 | 1 | Official letter laid out on a 21-column grid, bracket checkboxes, an attachment list |
-| law-forms/rnd-agreement.hwp | 국가연구개발사업 협약서, the agreement form for national R&D projects | HWP 5 | 9 | 27 tables over nine pages: budget grids by year and funding source, signature blocks, nested tables |
-| law-forms/disclosure-status.hwp | 정보공개 운영실태, a yearly statistics form on information disclosure | HWP 5 | 2 | Statistics grids up to 27 columns wide with multi-level headers |
-| law-forms/goods-purchase-contract.hwp | 물품구매표준계약서, the standard goods purchase contract for government procurement | HWP 5 | 1 | Vertical labels in spanning cells, amount lines, a signature block |
-| law-forms/indictment.hwp | 공소장, an indictment form used by military prosecutors | HWP 5 | 1 | Running text with blanks to fill in, laid out inside a table |
-| law-forms/safety-service-contract.hwp | 안전ㆍ보건관리 업무계약서, a contract for outsourced workplace safety management | HWP 5 | 1 | A 36-row, 15-column grid with bracket checkboxes |
-| law-forms/draft-document-1.hwp | 기안문 (form 1), the letter-style draft form for government documents | HWP 5 | 1 | Letterhead and approval lines on a 15-column grid, small tables nested inside a cell |
-| law-forms/audit-report.hwp | 감사보고서, an auditor's report for a private school foundation | HWP 5 | 1 | A full-page letter held in one table cell |
-| law-forms/penalty-criteria-table.hwp | 과징금 부과기준, a table of penalty rates for government contractors | HWP 5 | 9 | One table that runs over nine pages, numbered conditions on the left and rates on the right |
-| readasoft/math.hwpx | Practice math sheet | HWPX | 1 | Equations kept as equations, a simple table |
-| readasoft/plan.hwpx | Research plan | HWPX | 1 | Table with a bold header row, an equation in the text |
-| readasoft/news.hwp | Two-column newsletter | HWP 5 | 1 | Reading order across columns |
-| readasoft/report.hwp | Short report | HWP 5 | 1 | Numbered paragraphs, a simple table |
+| 공소장 | HWP 5 | 1 | 빈칸을 채워 작성하는 본문이 표 안에 이어지는 서식 | [원본](samples/law-forms/indictment.hwp), [변환 결과](samples/law-forms/indictment.md), [검증 리포트](reports/law-forms/indictment.report.md) |
+| 심판청구 보정서 | HWP 5 | 1 | 표 안에 다시 들어간 표, 아래쪽의 처리 절차 흐름 | [원본](samples/law-forms/appeal-correction.hwp), [변환 결과](samples/law-forms/appeal-correction.md), [검증 리포트](reports/law-forms/appeal-correction.report.md) |
+| 조세심판청구에 대한 답변서 제출 | HWP 5 | 1 | 21열로 나뉜 공문 형식, 대괄호 체크란, 첨부서류 목록 | [원본](samples/law-forms/tax-appeal-reply.hwp), [변환 결과](samples/law-forms/tax-appeal-reply.md), [검증 리포트](reports/law-forms/tax-appeal-reply.report.md) |
+| 용역표준계약서 | HWP 5 | 2 | 세로쓰기 제목 셀, 서명란, 뒷면의 산출내역서 | [원본](samples/law-forms/service-contract.hwp), [변환 결과](samples/law-forms/service-contract.md), [검증 리포트](reports/law-forms/service-contract.report.md) |
+| 물품구매표준계약서 | HWP 5 | 1 | 세로쓰기 제목 셀, 금액 기재란, 서명란 | [원본](samples/law-forms/goods-purchase-contract.hwp), [변환 결과](samples/law-forms/goods-purchase-contract.md), [검증 리포트](reports/law-forms/goods-purchase-contract.report.md) |
+| 안전ㆍ보건관리 업무계약서 | HWP 5 | 1 | 36행 15열 표와 대괄호 체크란 | [원본](samples/law-forms/safety-service-contract.hwp), [변환 결과](samples/law-forms/safety-service-contract.md), [검증 리포트](reports/law-forms/safety-service-contract.report.md) |
+| 일반중개계약서 | HWP 5 | 2 | 표 안에 이어지는 계약 조항, 체크란, 뒷면의 서식 두 개 | [원본](samples/law-forms/brokerage-contract.hwp), [변환 결과](samples/law-forms/brokerage-contract.md), [검증 리포트](reports/law-forms/brokerage-contract.report.md) |
+| 국가연구개발사업 협약서 | HWP 5 | 9 | 9페이지에 걸친 표 27개, 연차별 연구개발비 표, 협약 조문 | [원본](samples/law-forms/rnd-agreement.hwp), [변환 결과](samples/law-forms/rnd-agreement.md), [검증 리포트](reports/law-forms/rnd-agreement.report.md) |
+| 기안문(별지 제1호서식) | HWP 5 | 1 | 기관명과 결재란이 포함된 공문 형식, 셀 안의 작은 표 | [원본](samples/law-forms/draft-document-1.hwp), [변환 결과](samples/law-forms/draft-document-1.md), [검증 리포트](reports/law-forms/draft-document-1.report.md) |
+| 기안문(별지 제2호서식) | HWP 5 | 1 | 11열 결재란, 병합된 셀, 셀 안의 표 | [원본](samples/law-forms/draft-document.hwp), [변환 결과](samples/law-forms/draft-document.md), [검증 리포트](reports/law-forms/draft-document.report.md) |
+| 노사협의회 회의록 | HWP 5 | 2 | 앞면과 뒷면, 가로세로로 병합된 셀 | [원본](samples/law-forms/labor-council-minutes.hwp), [변환 결과](samples/law-forms/labor-council-minutes.md), [검증 리포트](reports/law-forms/labor-council-minutes.report.md) |
+| 자전거 이용 활성화계획 공고 | HWP 5 | 1 | 제목 행이 두 단으로 된 21열 계획표 | [원본](samples/law-forms/public-notice.hwp), [변환 결과](samples/law-forms/public-notice.md), [검증 리포트](reports/law-forms/public-notice.report.md) |
+| 감사보고서 | HWP 5 | 1 | 한 페이지 분량의 본문이 셀 하나에 들어간 서식 | [원본](samples/law-forms/audit-report.hwp), [변환 결과](samples/law-forms/audit-report.md), [검증 리포트](reports/law-forms/audit-report.report.md) |
+| 임직원 보수 일람표 | HWP 5 | 2 | 가로로 넓은 표, 뒷면의 코드표 | [원본](samples/law-forms/payroll-statement.hwp), [변환 결과](samples/law-forms/payroll-statement.md), [검증 리포트](reports/law-forms/payroll-statement.report.md) |
+| 견적서 | HWP 5 | 1 | 세로로 병합된 셀이 있는 8열 표 | [원본](samples/law-forms/quotation.hwp), [변환 결과](samples/law-forms/quotation.md), [검증 리포트](reports/law-forms/quotation.report.md) |
+| 재직증명서 | HWP 5 | 1 | 셀 안에 들어간 작은 표 | [원본](samples/law-forms/employment-certificate.hwp), [변환 결과](samples/law-forms/employment-certificate.md), [검증 리포트](reports/law-forms/employment-certificate.report.md) |
+| 사회적협동조합 사업결과 보고서 | HWP 5 | 4 | 병합된 셀이 많은 16열 표가 4페이지에 걸쳐 이어지는 서식 | [원본](samples/law-forms/cooperative-annual-report.hwp), [변환 결과](samples/law-forms/cooperative-annual-report.md), [검증 리포트](reports/law-forms/cooperative-annual-report.report.md) |
+| 정보공개 운영실태 | HWP 5 | 2 | 최대 27열 통계표, 여러 단으로 된 제목 행 | [원본](samples/law-forms/disclosure-status.hwp), [변환 결과](samples/law-forms/disclosure-status.md), [검증 리포트](reports/law-forms/disclosure-status.report.md) |
+| 과징금 부과기준(별표) | HWP 5 | 9 | 9페이지에 걸쳐 이어지는 기준표 | [원본](samples/law-forms/penalty-criteria-table.hwp), [변환 결과](samples/law-forms/penalty-criteria-table.md), [검증 리포트](reports/law-forms/penalty-criteria-table.report.md) |
+| 술 품질인증서(영문, Liquor Quality Certificate) | HWP 5 | 1 | 병합된 셀 안의 영문 텍스트 | [원본](samples/law-forms/liquor-quality-certificate.hwp), [변환 결과](samples/law-forms/liquor-quality-certificate.md), [검증 리포트](reports/law-forms/liquor-quality-certificate.report.md) |
 
-HWP 3 (the 1990s format) is supported by the converter, but this set has no HWP 3 file yet.
+### 리다소프트가 직접 만든 문서 4건
 
-## Equations
+내용과 수치는 샘플용으로 지어낸 것입니다.
 
-Hancom Office stores an equation as text, in its own equation script. Saving the file as PDF drops that script, and the equation then has to be worked out again from how it looks on the page. Reada reads the script in the HWP or HWPX file directly and writes it as LaTeX, so no image recognition is involved.
+| 문서 | 형식 | 페이지 | 살펴볼 부분 | 열어 보기 |
+|---|---|---|---|---|
+| 수학 연습 문제 | HWPX | 1 | 한글 수식 5개의 LaTeX 변환, 배점표 | [원본](samples/readasoft/math.hwpx), [변환 결과](samples/readasoft/math.md), [검증 리포트](reports/readasoft/math.report.md) |
+| 연구 계획서 | HWPX | 1 | 본문 속 수식, 제목 행이 굵은 표 | [원본](samples/readasoft/plan.hwpx), [변환 결과](samples/readasoft/plan.md), [검증 리포트](reports/readasoft/plan.report.md) |
+| 2단 소식지 | HWP 5 | 1 | 다단 편집 문서의 읽는 순서 | [원본](samples/readasoft/news.hwp), [변환 결과](samples/readasoft/news.md), [검증 리포트](reports/readasoft/news.report.md) |
+| 짧은 보고서 | HWP 5 | 1 | 번호가 붙은 문단과 단순한 표 | [원본](samples/readasoft/report.hwp), [변환 결과](samples/readasoft/report.md), [검증 리포트](reports/readasoft/report.report.md) |
 
-These three are from `readasoft/math.hwpx`:
+변환 결과는 사이트에서 받은 그대로이며 손으로 수정하지 않았습니다. 변환 엔진이 바뀌면 전체 문서를 다시 변환합니다. 마지막으로 변환한 날은 2026-12-24입니다. 1990년대에 사용하던 구형 HWP 3 파일도 변환할 수 있지만, 이 저장소에는 아직 HWP 3 샘플이 없습니다.
 
-| Equation script in the file | LaTeX in the output |
+## 한글 수식을 LaTeX로 변환
+
+한글 문서의 수식은 한글 수식 편집기의 문법으로 파일 안에 텍스트로 저장되어 있습니다. PDF로 저장하면 이 문법이 사라져, 화면에 보이는 모양만으로 수식을 다시 인식해야 합니다. 리다는 HWP와 HWPX 파일에 입력된 수식을 직접 읽어 LaTeX로 변환하므로 이미지 인식을 거치지 않습니다.
+
+아래는 [수학 연습 문제](samples/readasoft/math.md)에 포함된 정적분, 근의 공식, 행렬입니다.
+
+| 한글 파일에 저장된 수식 | 변환된 LaTeX |
 |---|---|
 | `int _{0} ^{1} x ^{2} dx = 1 over 3` | `\int_{0}^{1} x^{2} \,dx = \frac{1}{3}` |
 | `x = {-b +- sqrt {b ^{2} -4ac}} over {2a}` | `x = \frac{-b \pm \sqrt{b^{2} -4ac}}{2a}` |
 | `A = pmatrix {1 & 2 # 3 & 4}` | `A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}` |
 
-We wrote that sheet ourselves and compared all five of its equations with the original by eye. The checker reports do not measure what an equation means, so please open the original next to the output and compare them yourself.
+이 문서의 수식 5개는 모두 원본과 눈으로 대조했습니다. 검증 리포트는 수식의 의미까지 측정하지는 않으므로, 원본과 결과를 함께 열어 확인해 보시기 바랍니다.
 
-## Reading the output
+## 변환 결과 읽는 방법
 
-A few conventions show up in the Markdown:
+- 표나 수식이 있는 파일은 첫 줄의 `> [형식 안내] …`에 어떤 형식으로 변환했는지 표시합니다.
+- `<!-- 1쪽 -->`은 페이지가 시작하는 위치입니다. HTML 주석이라 화면에는 보이지 않습니다.
+- 표 밖의 굵은 글씨(제목, 소제목 등)는 `**…**`로 표시합니다.
+- 단순한 표는 마크다운 표로 변환합니다. 일부 표는 맨 위에 빈 제목 행이 붙습니다.
+- 병합된 셀이나 표 안의 표가 있으면 HTML `<table>`로 변환합니다. 셀 안의 줄바꿈, 굵은 글씨, 글자 색도 HTML(`<br>`, `<strong>`, `<span style>`)로 남깁니다.
+- 수식은 `$…$` 형식으로 본문 안에 표시합니다.
+- `[쪽 나눔]`과 `[단 나눔]`은 원본에서 쪽과 단을 나눈 위치입니다.
+- `[세로쓰기]`는 원본에서 세로로 쓴 셀이라는 표시입니다.
 
-- When a file has tables or equations, `> [형식 안내] …` on the first line says which notation it uses.
-- `<!-- 1쪽 -->` marks where page 1 starts (쪽 means page). These are HTML comments, so they do not render.
-- Bold text outside tables, such as titles and headings, is written as `**…**`.
-- Simple tables become Markdown tables. Some of them start with an empty header row.
-- Tables with merged or nested cells become HTML `<table>`. Line breaks, bold and text color inside those cells are kept as HTML (`<br>`, `<strong>`, `<span style>`).
-- Equations are written inline as `$…$`.
-- `[쪽 나눔]` and `[단 나눔]` mark a page break and a column break in the original.
-- `[세로쓰기]` marks a cell whose text runs vertically in the original.
+## 검증 리포트
 
-## Where the originals come from
+`reports/` 폴더에 문서마다 검증 리포트가 하나씩 있습니다. [리다 무료 점검](https://readasoft.com/audit.html?ref=gh)으로 2026-12-24에 만들었습니다. 검증기는 변환 엔진과 별도로 만든 도구입니다. 원본 파일을 정답지로 놓고 읽지 못한 글자, 누락된 글자, 잘못 변환된 글자, 누락된 셀, 의미가 달라진 부분(셀 위치, 병합, 읽는 순서, 목록), 깨진 행을 문서마다 측정합니다.
 
-The twenty forms in `law-forms/` were downloaded from the National Law Information Center (국가법령정보센터, law.go.kr). Each one is an attached form (별지 서식) or attached table (별표) of a ministerial or prime-ministerial ordinance. Under Article 7 of the Korean Copyright Act, statutes, ordinances and similar official texts are not protected works.
+**24건 모두 오류가 발견되지 않았습니다.** 수식의 의미나 일부 셀의 위치처럼 아직 측정하지 않는 항목은 리포트마다 따로 표시했습니다. 이 항목의 0은 「오류 없음」이 아니라 「측정하지 않음」이라는 뜻입니다. 항목별 설명은 [검증 리포트 읽는 방법](reports/README.md)에 있습니다. 검증 도구 지문: 867803a8db8aca0a.
 
-| File | Statute (Korean name) | Form | Ordinance, effective date | law.go.kr form id |
+## 내 한글 파일 변환해 보기
+
+- 변환: [readasoft.com/demo.html](https://readasoft.com/demo.html?ref=gh)에서 가입 없이 5페이지, 무료로 가입하면 300페이지까지 변환할 수 있습니다. 업로드한 파일은 변환이 끝나면 바로 삭제합니다.
+- 출력 형식: 마크다운, JSON, HTML, XML, LaTeX를 지원합니다. 이 저장소에는 마크다운만 있습니다.
+- 문서가 많다면: AI 학습이나 검색(RAG)에 사용할 한글 문서가 있으시면 몇 개만 saemi@readasoft.com 으로 보내 주십시오. 문서마다 변환 결과와 검증 리포트를 무료로 보내 드리겠습니다.
+
+## 원본 출처
+
+법령 서식과 별표는 국가법령정보센터(law.go.kr)에서 내려받은 부령과 총리령의 별지 서식과 별표입니다. 저작권법 제7조에 따라 법령, 고시 등은 보호받는 저작물이 아닙니다.
+
+| 문서 | 법령 | 서식 | 공포 번호, 시행일 | 서식 번호 |
 |---|---|---|---|---|
-| draft-document.hwp | 행정업무의 운영 및 혁신에 관한 규정 시행규칙 | 별지 제2호서식 | 행정안전부령 제408호, 2023-06-28 | 16123077 |
-| liquor-quality-certificate.hwp | 전통주 등의 산업진흥에 관한 법률 시행규칙 | 별지 제10호서식 | 농림축산식품부령 제768호, 2026-05-21 | 18148765 |
-| labor-council-minutes.hwp | 근로자참여 및 협력증진에 관한 법률 시행규칙 | 별지 제3호서식 | 고용노동부령 제381호, 2023-06-08 | 15498719 |
-| quotation.hwp | 식물신품종 보호법 시행규칙 | 별지 제16호서식 | 농림축산식품부령 제277호, 2017-07-12 | 6981788 |
-| payroll-statement.hwp | 사회복지법인 및 사회복지시설 재무·회계 규칙 | 별지 제4호의2서식 | 보건복지부령 제928호, 2023-01-01 | 15143419 |
-| service-contract.hwp | 국가를 당사자로 하는 계약에 관한 법률 시행규칙 | 별지 제9호서식 | 재정경제부령 제59호, 2026-12-10 | 18687663 |
-| brokerage-contract.hwp | 공인중개사법 시행규칙 | 별지 제14호서식 | 국토교통부령 제1611호, 2026-08-28 | 18379907 |
-| public-notice.hwp | 자전거 이용 활성화에 관한 법률 시행규칙 | 별지 제1호서식 | 행정안전부령 제586호, 2025-10-31 | 17713079 |
-| employment-certificate.hwp | 지방공무원 인사기록ㆍ통계 및 인사사무 처리 규칙 | 별지 제28호서식 | 행정안전부령 제306호, 2022-01-13 | 14145101 |
-| cooperative-annual-report.hwp | 협동조합 기본법 시행규칙 | 별지 제24호서식 | 총리령 제2123호, 2026-06-24 | 18216713 |
-| appeal-correction.hwp | 행정심판법 시행규칙 | 별지 제36호서식 | 총리령 제2121호, 2026-06-16 | 18193903 |
-| tax-appeal-reply.hwp | 국세기본법 시행규칙 | 별지 제36호서식 | 재정경제부령 제18호, 2026-03-20 | 18068073 |
-| rnd-agreement.hwp | 국가연구개발혁신법 시행규칙 | 별지 제2호서식 | 과학기술정보통신부령 제173호, 2026-08-20 | 18390241 |
-| disclosure-status.hwp | 공공기관의 정보공개에 관한 법률 시행규칙 | 별지 제12호서식 | 행정안전부령 제576호, 2025-09-19 | 17619611 |
-| goods-purchase-contract.hwp | 국가를 당사자로 하는 계약에 관한 법률 시행규칙 | 별지 제8호서식 | 재정경제부령 제59호, 2026-12-10 | 18687661 |
-| indictment.hwp | 군검찰 사건사무규칙 | 별지 제136호서식 | 국방부령 제1225호, 2026-10-02 | 18526435 |
-| safety-service-contract.hwp | 산업안전보건법 시행규칙 | 별지 제5호서식 | 고용노동부령 제490호, 2026-12-08 | 18679657 |
-| draft-document-1.hwp | 행정업무의 운영 및 혁신에 관한 규정 시행규칙 | 별지 제1호서식 | 행정안전부령 제408호, 2023-06-28 | 16123075 |
-| audit-report.hwp | 사학기관 재무ㆍ회계 규칙에 대한 특례규칙 | 별지 제9호서식 | 교육부령 제303호, 2023-06-01 | 15481559 |
-| penalty-criteria-table.hwp | 국가를 당사자로 하는 계약에 관한 법률 시행규칙 | 별표 4 | 재정경제부령 제59호, 2026-12-10 | 18687645 |
+| 공소장 | 군검찰 사건사무규칙 | 별지 제136호서식 | 국방부령 제1225호, 2026-10-02 | 18526435 |
+| 심판청구 보정서 | 행정심판법 시행규칙 | 별지 제36호서식 | 총리령 제2121호, 2026-06-16 | 18193903 |
+| 조세심판청구에 대한 답변서 제출 | 국세기본법 시행규칙 | 별지 제36호서식 | 재정경제부령 제18호, 2026-03-20 | 18068073 |
+| 용역표준계약서 | 국가를 당사자로 하는 계약에 관한 법률 시행규칙 | 별지 제9호서식 | 재정경제부령 제59호, 2026-12-10 | 18687663 |
+| 물품구매표준계약서 | 국가를 당사자로 하는 계약에 관한 법률 시행규칙 | 별지 제8호서식 | 재정경제부령 제59호, 2026-12-10 | 18687661 |
+| 안전ㆍ보건관리 업무계약서 | 산업안전보건법 시행규칙 | 별지 제5호서식 | 고용노동부령 제490호, 2026-12-08 | 18679657 |
+| 일반중개계약서 | 공인중개사법 시행규칙 | 별지 제14호서식 | 국토교통부령 제1611호, 2026-08-28 | 18379907 |
+| 국가연구개발사업 협약서 | 국가연구개발혁신법 시행규칙 | 별지 제2호서식 | 과학기술정보통신부령 제173호, 2026-08-20 | 18390241 |
+| 기안문(별지 제1호서식) | 행정업무의 운영 및 혁신에 관한 규정 시행규칙 | 별지 제1호서식 | 행정안전부령 제408호, 2023-06-28 | 16123075 |
+| 기안문(별지 제2호서식) | 행정업무의 운영 및 혁신에 관한 규정 시행규칙 | 별지 제2호서식 | 행정안전부령 제408호, 2023-06-28 | 16123077 |
+| 노사협의회 회의록 | 근로자참여 및 협력증진에 관한 법률 시행규칙 | 별지 제3호서식 | 고용노동부령 제381호, 2023-06-08 | 15498719 |
+| 자전거 이용 활성화계획 공고 | 자전거 이용 활성화에 관한 법률 시행규칙 | 별지 제1호서식 | 행정안전부령 제586호, 2025-10-31 | 17713079 |
+| 감사보고서 | 사학기관 재무ㆍ회계 규칙에 대한 특례규칙 | 별지 제9호서식 | 교육부령 제303호, 2023-06-01 | 15481559 |
+| 임직원 보수 일람표 | 사회복지법인 및 사회복지시설 재무·회계 규칙 | 별지 제4호의2서식 | 보건복지부령 제928호, 2023-01-01 | 15143419 |
+| 견적서 | 식물신품종 보호법 시행규칙 | 별지 제16호서식 | 농림축산식품부령 제277호, 2017-07-12 | 6981788 |
+| 재직증명서 | 지방공무원 인사기록ㆍ통계 및 인사사무 처리 규칙 | 별지 제28호서식 | 행정안전부령 제306호, 2022-01-13 | 14145101 |
+| 사회적협동조합 사업결과 보고서 | 협동조합 기본법 시행규칙 | 별지 제24호서식 | 총리령 제2123호, 2026-06-24 | 18216713 |
+| 정보공개 운영실태 | 공공기관의 정보공개에 관한 법률 시행규칙 | 별지 제12호서식 | 행정안전부령 제576호, 2025-09-19 | 17619611 |
+| 과징금 부과기준(별표) | 국가를 당사자로 하는 계약에 관한 법률 시행규칙 | 별표 4 | 재정경제부령 제59호, 2026-12-10 | 18687645 |
+| 술 품질인증서(영문, Liquor Quality Certificate) | 전통주 등의 산업진흥에 관한 법률 시행규칙 | 별지 제10호서식 | 농림축산식품부령 제768호, 2026-05-21 | 18148765 |
 
-The four files in `readasoft/` were written by us as samples. Their contents and figures are made up.
+## 이용 조건
 
-## Try it on your own files
+`samples/law-forms/`의 원본은 저작권법 제7조에 따라 보호받지 않는 저작물입니다. `samples/readasoft/`의 원본과 모든 변환 결과, 이 설명서는 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ko)(리다소프트)으로 이용하실 수 있습니다.
 
-- Convert: [readasoft.com/demo.html](https://readasoft.com/demo.html?ref=gh). Up to 5 pages without signing up, up to 300 pages with a free account. Files are deleted when the conversion finishes.
-- Output formats on the site: Markdown, JSON, HTML, XML, LaTeX. This repository only carries Markdown.
+## 문의
 
-## Checker reports
-
-`reports/` has one report per document, made with the free check at [readasoft.com/audit.html](https://readasoft.com/audit.html?ref=gh) on 2026-12-24. The checker is built separately from the converter: it reads the original file as the answer key and measures, document by document, characters that could not be read, were missed or are wrong, table cells that were dropped, changes in meaning (cell placement, merges, reading order, lists) and broken table rows. Every report also lists what it does not measure yet, such as what an equation means or where some cells sit. A 0 next to those items means "not measured", not "none". Checker fingerprint: 867803a8db8aca0a.
-
-The reports are in Korean. [reports/README.md](reports/README.md) goes through one of them in English, line by line.
-
-Result for this set: 24 of 24 documents with no defects found.
-
-## License
-
-- `law-forms/` originals: not protected under Article 7 of the Korean Copyright Act (see the table above).
-- `readasoft/` originals, all `.md` outputs and this README: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), ReadaSoft.
-
-## Contact
-
-saemi@readasoft.com
-
-If your pipeline has to read a batch of HWP files, mail us a few of them. We send back the Markdown and a checker report for each, free of charge.
-
----
-
-## 한국어
-
-이 저장소에는 한글 문서(HWP 5, HWPX) 몇 개와, 리다([readasoft.com](https://readasoft.com/?ref=gh))가 그 문서를 변환한 Markdown이 들어 있습니다. 원본과 결과를 나란히 열어 보고 직접 판단하실 수 있게 올려 두었습니다. 한글 파일에 입력된 수식은 [LaTeX로 변환](#수식)합니다.
-
-변환 엔진 코드는 들어 있지 않습니다. 엔진은 공개하지 않으며, 내 파일은 [readasoft.com](https://readasoft.com/?ref=gh)에서 변환해 보실 수 있습니다.
-
-### 들어 있는 것
-
-- `samples/law-forms/`: 법령 별지 서식과 별표 20건(HWP 5). 기안문, 영문 품질인증표지, 노사협의회 회의록, 견적서, 임직원 보수 일람표에 더해, 용역표준계약서, 일반중개계약서, 공고, 재직증명서, 사회적협동조합 사업결과 보고서가 있고, 2026-12-23에 심판청구 보정서, 조세심판청구 답변서, 국가연구개발사업 협약서, 정보공개 운영실태, 물품구매표준계약서를, 2026-12-24에 공소장, 안전ㆍ보건관리 업무계약서, 기안문(별지 제1호), 감사보고서, 과징금 부과기준 별표를 더했습니다. 병합된 칸이 많은 서식 위주로 골랐습니다.
-- `samples/readasoft/`: 리다소프트가 견본으로 지은 문서 4건(HWP 5, HWPX). 수식, 2단 편집, 표가 들어 있고 내용과 수치는 지어낸 것입니다.
-- `reports/`: 문서마다 검증 리포트가 하나씩 있습니다.
-
-원본 옆에 같은 이름의 `.md`가 있습니다. 사이트가 돌려준 결과를 손대지 않고 그대로 담았습니다. 변환기가 바뀌면 묶음 전체를 다시 변환하며, 마지막으로 변환한 날은 2026-12-24입니다. 구형 HWP 3도 변환하지만 이 묶음에는 아직 HWP 3 파일이 없습니다.
-
-### 수식
-
-한글 문서의 수식은 한글 수식 편집기의 문법으로 파일 안에 글자로 저장되어 있습니다. PDF로 저장하면 이 문법이 사라져서, 화면에 보이는 모양만으로 수식을 다시 인식해야 합니다. 리다는 HWP와 HWPX 파일에 입력된 수식을 직접 읽어 LaTeX로 변환하므로 이미지 인식을 거치지 않습니다.
-
-위 영문 「Equations」 표에 `readasoft/math.hwpx`의 정적분, 근의 공식, 행렬이 원본에서 어떻게 저장되어 있고 어떻게 변환되는지 나란히 적어 두었습니다. 이 문서는 저희가 직접 만든 샘플이며, 수식 5개를 모두 원본과 눈으로 대조했습니다. 검증 리포트는 수식의 뜻까지 측정하지는 않으니 원본과 결과를 나란히 열어 확인해 보시기 바랍니다.
-
-### 결과 읽는 법
-
-- 표나 수식이 있는 파일은 첫 줄 `> [형식 안내] …`에 어떤 꼴로 적었는지 나옵니다.
-- `<!-- 1쪽 -->`은 쪽이 시작하는 자리입니다. HTML 주석이라 화면에는 보이지 않습니다.
-- 표 밖의 굵은 글씨(제목, 소제목 등)는 `**…**`로 적습니다.
-- 단순한 표는 Markdown 표로 적습니다. 일부 표는 맨 위에 빈 머리 행이 붙습니다.
-- 병합되거나 겹친 표는 HTML `<table>`로 적고, 그 칸 안의 줄바꿈과 굵은 글씨, 글자 색은 HTML(`<br>`, `<strong>`, `<span style>`)로 남깁니다.
-- 수식은 `$…$` 꼴로 본문 안에 남깁니다.
-- `[쪽 나눔]`, `[단 나눔]`은 원본의 쪽 나눔과 단 나눔 자리입니다.
-- `[세로쓰기]`는 원본에서 세로로 쓴 칸이라는 표시입니다.
-
-### 원본 출처
-
-`law-forms/`의 20건은 국가법령정보센터(law.go.kr)에서 받은 부령과 총리령의 별지 서식과 별표입니다. 저작권법 제7조에 따라 법령·고시 등은 보호받는 저작물이 아닙니다. 법령 이름과 공포 번호, 시행일, 서식 번호는 위 영문 표에 적어 두었습니다.
-
-### 직접 해 보기
-
-[readasoft.com/demo.html](https://readasoft.com/demo.html?ref=gh) 에서 가입 없이 5페이지, 가입하면 300페이지까지 무료로 변환해 보실 수 있습니다. 올린 파일은 변환이 끝나면 바로 지웁니다.
-
-### 검증 리포트
-
-`reports/`에 문서마다 리포트가 하나씩 있습니다. [readasoft.com 무료 점검](https://readasoft.com/audit.html?ref=gh)으로 2026-12-24에 만들었습니다. 검증기는 변환기와 따로 만들었고, 원본 파일을 정답지로 놓고 못 읽은 글자, 놓친 글자, 잘못 옮긴 글자, 빠진 표 칸, 뜻이 달라진 곳(칸 위치·병합·읽는 차례·목록), 깨진 표 행을 문서마다 측정합니다. 수식의 뜻이나 일부 칸의 자리처럼 아직 재지 않는 항목은 리포트마다 따로 적어 두었습니다. 그 항목의 0은 「없음」이 아니라 「재지 않음」이라는 뜻입니다. 검증 도구 지문: 867803a8db8aca0a.
-
-이번 묶음 결과: 24건 모두 오류가 나오지 않았습니다.
-
-### 이용 조건
-
-`law-forms/` 원본은 저작권법 제7조의 비보호 저작물입니다. `readasoft/` 원본과 모든 `.md` 결과, 이 설명서는 CC BY 4.0(리다소프트)입니다.
-
-문의: saemi@readasoft.com
-
-AI에 넣어야 할 한글 문서 묶음이 있으시면 몇 개만 메일로 보내 주십시오. 문서마다 변환 결과와 검증 리포트를 무료로 돌려드립니다.
+리다소프트, saemi@readasoft.com
