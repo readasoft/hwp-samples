@@ -2,7 +2,7 @@
 
 [한국어 설명은 아래에 있습니다](#한국어)
 
-This repository holds a few Korean word-processor documents (HWP 5 and HWPX) and the Markdown that [Reada](https://readasoft.com/en/?ref=gh) produced from them. It is here so you can open an original next to its output and judge the result yourself.
+This repository holds a few Korean word-processor documents (HWP 5 and HWPX) and the Markdown that [Reada](https://readasoft.com/en/?ref=gh) produced from them. It is here so you can open an original next to its output and judge the result yourself. Equations typed in the file come out as [LaTeX](#equations).
 
 It does not contain the converter. The engine is not open source. You can run it on your own files at [readasoft.com](https://readasoft.com/en/?ref=gh).
 
@@ -47,6 +47,20 @@ Each original sits next to a `.md` file with the same name. The Markdown is the 
 | readasoft/report.hwp | Short report | HWP 5 | 1 | Numbered paragraphs, a simple table |
 
 HWP 3 (the 1990s format) is supported by the converter, but this set has no HWP 3 file yet.
+
+## Equations
+
+Hancom Office stores an equation as text, in its own equation script. Saving the file as PDF drops that script, and the equation then has to be worked out again from how it looks on the page. Reada reads the script in the HWP or HWPX file directly and writes it as LaTeX, so no image recognition is involved.
+
+These three are from `readasoft/math.hwpx`:
+
+| Equation script in the file | LaTeX in the output |
+|---|---|
+| `int _{0} ^{1} x ^{2} dx = 1 over 3` | `\int_{0}^{1} x^{2} \,dx = \frac{1}{3}` |
+| `x = {-b +- sqrt {b ^{2} -4ac}} over {2a}` | `x = \frac{-b \pm \sqrt{b^{2} -4ac}}{2a}` |
+| `A = pmatrix {1 & 2 # 3 & 4}` | `A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}` |
+
+We wrote that sheet ourselves and compared all five of its equations with the original by eye. The checker reports do not measure what an equation means, so please open the original next to the output and compare them yourself.
 
 ## Reading the output
 
@@ -118,7 +132,7 @@ If your pipeline has to read a batch of HWP files, mail us a few of them. We sen
 
 ## 한국어
 
-이 저장소에는 한글 문서(HWP 5, HWPX) 몇 개와, 리다([readasoft.com](https://readasoft.com/?ref=gh))가 그 문서를 변환한 Markdown이 들어 있습니다. 원본과 결과를 나란히 열어 보고 직접 판단하실 수 있게 올려 두었습니다.
+이 저장소에는 한글 문서(HWP 5, HWPX) 몇 개와, 리다([readasoft.com](https://readasoft.com/?ref=gh))가 그 문서를 변환한 Markdown이 들어 있습니다. 원본과 결과를 나란히 열어 보고 직접 판단하실 수 있게 올려 두었습니다. 한글 파일에 입력된 수식은 [LaTeX로 변환](#수식)합니다.
 
 변환 엔진 코드는 들어 있지 않습니다. 엔진은 공개하지 않으며, 내 파일은 [readasoft.com](https://readasoft.com/?ref=gh)에서 변환해 보실 수 있습니다.
 
@@ -129,6 +143,12 @@ If your pipeline has to read a batch of HWP files, mail us a few of them. We sen
 - `reports/`: 문서마다 검증 리포트가 하나씩 있습니다.
 
 원본 옆에 같은 이름의 `.md`가 있습니다. 사이트가 돌려준 결과를 손대지 않고 그대로 담았습니다. 변환기가 바뀌면 묶음 전체를 다시 변환하며, 마지막으로 변환한 날은 2026-12-24입니다. 구형 HWP 3도 변환하지만 이 묶음에는 아직 HWP 3 파일이 없습니다.
+
+### 수식
+
+한글 문서의 수식은 한글 수식 편집기의 문법으로 파일 안에 글자로 저장되어 있습니다. PDF로 저장하면 이 문법이 사라져서, 화면에 보이는 모양만으로 수식을 다시 인식해야 합니다. 리다는 HWP와 HWPX 파일에 입력된 수식을 직접 읽어 LaTeX로 변환하므로 이미지 인식을 거치지 않습니다.
+
+위 영문 「Equations」 표에 `readasoft/math.hwpx`의 정적분, 근의 공식, 행렬이 원본에서 어떻게 저장되어 있고 어떻게 변환되는지 나란히 적어 두었습니다. 이 문서는 저희가 직접 만든 샘플이며, 수식 5개를 모두 원본과 눈으로 대조했습니다. 검증 리포트는 수식의 뜻까지 측정하지는 않으니 원본과 결과를 나란히 열어 확인해 보시기 바랍니다.
 
 ### 결과 읽는 법
 
