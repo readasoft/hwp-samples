@@ -1,6 +1,6 @@
 # How to read a checker report
 
-The reports in this folder are in Korean, because the free check at [readasoft.com](https://readasoft.com/en/audit.html?ref=gh) prints them in Korean. This page goes through one report in English, section by section. All fourteen reports here have the same layout, so it works as a key for the others.
+The reports in this folder are in Korean, because the free check at [readasoft.com](https://readasoft.com/en/audit.html?ref=gh) prints them in Korean. This page goes through one report in English, section by section. All the reports here have the same layout, so it works as a key for the others.
 
 The example is [`law-forms/employment-certificate.report.md`](law-forms/employment-certificate.report.md). It is the report for [`employment-certificate.hwp`](../samples/law-forms/employment-certificate.hwp), a certificate of employment form, and [the Markdown made from it](../samples/law-forms/employment-certificate.md).
 
@@ -15,11 +15,11 @@ A report has no text from the document and no file name in it. A document appear
 | In the report | Meaning | In the example |
 |---|---|---|
 | 무료 점검 리포트 | Free check report (the title) | |
-| 검증한 날 | Date of the check | 2026-12-23 |
-| 검증 도구 지문 | Fingerprint of the checker. Reports with the same value were made by the same version of the checker. | ebf0e3cfc8c56372 |
+| 검증한 날 | Date of the check | 2026-12-24 |
+| 검증 도구 지문 | Fingerprint of the checker. Reports with the same value were made by the same version of the checker. | 867803a8db8aca0a |
 | 받은 문서 | Documents received | 1 |
 | 잰 문서 | Documents measured | 1 |
-| 오류 없는 문서 | Documents with no errors found | 1 |
+| 찾은 오류 없는 문서 | Documents in which no errors were found | 1 |
 
 ## 2. 못 잰 문서: documents that could not be measured
 
@@ -49,9 +49,20 @@ The sentence above the table says that unreadable, overlooked and wrong are coun
 | 형식 | Format of the original. In this repository it is `hwp5` or `hwpx`. | hwp5 |
 | 못 읽음, 놓침, 누락, 오류, 다른 의미, 깨짐 | The six types from section 3 | 0 in every column |
 
-## 5. 이 리포트가 재지 않은 것: what this report did not measure
+## 5. 옮겨진 원문 글자: characters carried over from the original
 
-Read this part before you rely on a row of zeros. Its first sentence says that for the items below, 0 does not mean "none". It means the item was not measured. Each line begins with the type it belongs to.
+| Column | Meaning | In the example |
+|---|---|---|
+| 번호 | Number of the document within this report | 1 |
+| 원문 글자 | Characters counted in the original | 164 |
+| 놓친 글자 | Characters that were missed | 0 |
+| 옮겨진 비율 | Share of the counted characters that reached the Markdown | 100.00% |
+
+This covers characters only. It says nothing about the items in the next section.
+
+## 6. 이 리포트가 재지 않은 것: what this report did not measure
+
+Read this part before you rely on a row of zeros. Its first sentences say that the check does not measure the items below, so for them 0 does not mean "no errors". It means "not measured". Each line begins with the type it belongs to.
 
 | In the report | In English |
 |---|---|

@@ -1,0 +1,5 @@
+> [형식 안내] 병합/중첩 표=HTML(`<table>` · 칸 글은 HTML)
+
+<!-- 1쪽 -->
+
+<table><tr><td>[별지 제136호 서식] <span style="color:#0000FF">&lt;개정 2022. 7. 12.&gt;</span></td><td></td></tr><tr><td colspan="2"><br><strong>○ ○ ○ 보통검찰부</strong><br>.   .   .<br>사건번호        년 형제      호<br>수 신 자                군사법원<br>제    목    <strong>공소장</strong><br>군검사 ○○○은(는) 아래와 같이 공소를 제기하여 약식명령을 청구합니다.<br><br><strong>Ⅰ. 피고인 관련사항 및 의견</strong><br>피 고 인    ○○○(주민등록번호),  ○○세<br>소속 또는 직업      , 일반전화번호, 휴대전화번호<br>계급ㆍ군번<br>주거                     (  통  반), (전화번호)<br>등록기준지<br>죄    명<br>적용법조<br>변 호 인    변호사 ○○○<br>의    견    벌    금                (    ) 원<br>(미결구금일수 일, 1일 환산금액     원)<br>가납명령청구<br><strong>Ⅱ. 공소사실</strong><br><br><br><strong>군검사    ○  ○  ○  (서명 또는 인)</strong></td></tr><tr><td colspan="2">210㎜×297㎜(일반용지 60g/㎡(재활용품))</td></tr></table>
