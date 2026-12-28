@@ -6,4 +6,4 @@
 
 <!-- 2쪽 -->
 
-<table><tr><td colspan="4">(뒤쪽)</td></tr><tr><td colspan="4"><br>용역내역서</td></tr><tr><td>용역명</td><td colspan="2">규격ㆍ단위 또는 세부사항</td><td>금액</td></tr><tr><td></td><td colspan="2"></td><td></td></tr><tr><td colspan="2">22221-20922일<br>95.6.30 승인</td><td colspan="2">210mm×297mm<br>(백상지 80g/㎡)</td></tr></table>
+<table><tr><td colspan="4">(뒤쪽)</td></tr><tr><td colspan="4">용역내역서</td></tr><tr><td>용역명</td><td colspan="2">규격ㆍ단위 또는 세부사항</td><td>금액</td></tr><tr><td></td><td colspan="2"></td><td></td></tr><tr><td colspan="2">22221-20922일<br>95.6.30 승인</td><td colspan="2">210mm×297mm<br>(백상지 80g/㎡)</td></tr></table>

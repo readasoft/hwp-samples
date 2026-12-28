@@ -1,0 +1,5 @@
+> [형식 안내] 병합/중첩 표=HTML(`<table>` · 칸 글은 HTML)
+
+<!-- 1쪽 -->
+
+<table><tr><td>[별지 제2호서식] <span style="color:#0000FF">&lt;개정 2019. 9. 27.&gt;</span></td></tr><tr><td>개인정보파일 상세내역서</td></tr><tr><td><table><tr><td colspan="2">개인정보파일을 운영하는 위원회명</td><td></td></tr><tr><td colspan="2">부서명</td><td></td></tr><tr><td colspan="2">개인정보파일의 명칭</td><td></td></tr><tr><td colspan="2">개인정보파일의 운영근거</td><td></td></tr><tr><td colspan="2">개인정보파일의 운영목적</td><td></td></tr><tr><td colspan="2">개인정보파일에 기록되는<br>개인정보의 항목</td><td></td></tr><tr><td colspan="2">개인정보의 처리방법</td><td></td></tr><tr><td colspan="2">개인정보의 보유기간</td><td></td></tr><tr><td rowspan="3">개인정보를 통상적 또는 반복적으로 제공하는 경우</td><td>제공받는 자</td><td></td></tr><tr><td>근거</td><td></td></tr><tr><td>개인정보의 범위</td><td></td></tr><tr><td colspan="2">개인정보파일로 보유하고 있는<br>개인정보의 정보주체 수</td><td></td></tr><tr><td rowspan="2">해당 기관에서 개인정보 처리 관련 업무를 담당하는 부서</td><td>범위</td><td></td></tr><tr><td>공동사용부서</td><td></td></tr><tr><td colspan="2">개인정보의 열람 요구를 접수,<br>처리하는 부서</td><td></td></tr><tr><td rowspan="2">개인정보파일에서 열람을 제한하거나 거절할 수 있는 개인정보의 범위 및 그 사유</td><td>개인정보의<br>범위</td><td></td></tr><tr><td>사유</td><td></td></tr></table></td></tr></table>

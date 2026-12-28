@@ -17,8 +17,8 @@ A report has no text from the document and no file name in it. A document appear
 | In the report | Meaning | In the example |
 |---|---|---|
 | 무료 점검 리포트 | Free check report (the title) | |
-| 검증한 날 | Date of the check | 2026-12-24 |
-| 검증 도구 지문 | Fingerprint of the checker. Reports with the same value were made by the same version of the checker. | 867803a8db8aca0a |
+| 검증한 날 | Date of the check | 2026-12-28 |
+| 검증 도구 지문 | Fingerprint of the checker. Reports with the same value were made by the same version of the checker. | 2e16f347057031b5 |
 | 받은 문서 | Documents received | 1 |
 | 잰 문서 | Documents measured | 1 |
 | 찾은 오류 없는 문서 | Documents in which no errors were found | 1 |
@@ -71,7 +71,7 @@ Read this part before you rely on a row of zeros. Its first sentences say that t
 | 다른 의미 — 표 칸 · 글상자 · 머리말 덩이의 차례 | changed meaning: the order of table cells, text boxes and header blocks |
 | 다른 의미 — 일부 표 칸이 놓인 곳(수식 · 그림만 든 칸 · 같은 글 칸 · 작은 표 · 되풀이 서식) | changed meaning: where some table cells sit (cells that hold only an equation or an image, cells with the same text, small tables, repeated forms) |
 | 다른 의미 — 빈 칸 · 같은 글 칸의 병합 | changed meaning: merges of empty cells and of cells with the same text |
-| 다른 의미 — 수식 뜻(분수 · 근호 · 기호) | changed meaning: what an equation means (fractions, roots, symbols) |
+| 다른 의미 — 수식의 뜻이 바뀐 경우(분수의 위아래가 뒤집힌 것 등) | changed meaning: equations whose meaning changed (for example, a fraction turned upside down) |
 | 다른 의미 — 목록 들임 수준(짧은 항목 · 표 안 목록) | changed meaning: indent levels of lists (short items, lists inside tables) |
 | 다른 의미 — 글상자 · 개체가 놓인 곳 | changed meaning: where text boxes and objects sit |
 | 다른 의미 — 수식이 대부분인 문단의 차례 | changed meaning: the order of paragraphs that are mostly equations |
@@ -81,6 +81,11 @@ Read this part before you rely on a row of zeros. Its first sentences say that t
 | 놓침 — 문서 안에 되풀이되는 글의 빠짐 · 바뀜 | overlooked: text that repeats within a document and is dropped or changed |
 | 못 읽음 — 그림 안 글자 | unreadable: text inside images |
 | 오류 — HWP 3 특수 글자 | wrong: special characters in HWP 3 |
+| 다른 의미 — 취소선이 그어진 글의 표시 | changed meaning: how struck-through text is marked |
+| 놓침 — 자동으로 매겨진 표 · 그림 번호 | overlooked: automatically assigned table and figure numbers |
+| 다른 의미 — 메모가 달린 위치 | changed meaning: where a comment is attached |
+| 놓침 — 차트 · 글맵시 안의 글 누락 | overlooked: text missing from charts and word art |
+| 놓침 — 가린 글자가 실제로 개인정보인지, 가리지 못한 개인정보가 남아 있는지 | overlooked: whether masked text is really personal data, and whether any personal data was left unmasked |
 
 ## Running the check on your own files
 

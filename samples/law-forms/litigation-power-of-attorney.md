@@ -1,0 +1,5 @@
+> [형식 안내] 병합/중첩 표=HTML(`<table>` · 칸 글은 HTML)
+
+<!-- 1쪽 -->
+
+<table><tr><td colspan="4">■ 국가를 당사자로 하는 소송에 관한 법률 시행규칙 [별지 제33호서식] <span style="color:#0000FF">&lt;개정 2017. 3. 30.&gt;</span></td></tr><tr><td colspan="4"><strong>소송대리인위임장</strong></td></tr><tr><td colspan="2">다음 소송에 있어서 「국가를 당사자로 하는 소송에 관한 법률」 제</td><td>[ ]3<br>[ ]5</td><td>조에 따라</td></tr><tr><td colspan="4">변호사 「           」를 소송대리인으로 선임함.<br><br><br><br><br>1.상대방<br>2.사건명<br>3.법원 및 사건번호<br><br><br><br><br>년       월       일<br><br><br><br><br><span style="color:#FF0000">직인</span><br><strong>○○○○장(관)</strong></td></tr><tr><td colspan="4"></td></tr><tr><td colspan="4">주의사항</td></tr><tr><td colspan="4">1. 본건 소송에 관하여는 위임자의 지휘를 받아야 한다.<br>2. 매회 공판진행상황을 별지 제32호서식(소송사무보고서)에 의하여 보고하여야한다.<br>3.  판결결과를 알았을 때에는 별지 제32호서식(소송사무보고서)에 의하여 보고하고 판결문의 송달을 받으면 즉시 이를 송부하여야 한다.<br>4.  민사소송법 제82조제1항 및 제2항 소정 사유에 관하여는 미리 위임자의 승인 또는 위임을 받아야 한다.</td></tr><tr><td></td><td colspan="3">210mm×297mm(백상지 80g/㎡)</td></tr></table>

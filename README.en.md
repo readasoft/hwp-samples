@@ -10,14 +10,14 @@ It does not contain the converter. The engine is not open source. You can run it
 
 ```
 samples/
-  law-forms/   20 official forms attached to Korean statutes (HWP 5)
-  readasoft/   4 sample documents we wrote ourselves (HWP 5, HWPX)
+  law-forms/   25 official forms attached to Korean statutes (HWP 5)
+  readasoft/   6 sample documents we wrote ourselves (HWP 5, HWPX)
 reports/
   law-forms/   one checker report per document
   readasoft/
 ```
 
-Each original sits next to a `.md` file with the same name. The Markdown is the converter's output exactly as the site returned it, with nothing edited by hand. When the converter changes we re-run the whole set; the last run was 2026-12-24.
+Each original sits next to a `.md` file with the same name. The Markdown is the converter's output exactly as the site returned it, with nothing edited by hand. When the converter changes we re-run the whole set; the last run was 2026-12-28.
 
 | File | What it is | Format | Pages | What to look at |
 |---|---|---|---|---|
@@ -41,7 +41,14 @@ Each original sits next to a `.md` file with the same name. The Markdown is the 
 | law-forms/draft-document-1.hwp | 기안문 (form 1), the letter-style draft form for government documents | HWP 5 | 1 | Letterhead and approval lines on a 15-column grid, small tables nested inside a cell |
 | law-forms/audit-report.hwp | 감사보고서, an auditor's report for a private school foundation | HWP 5 | 1 | A full-page letter held in one table cell |
 | law-forms/penalty-criteria-table.hwp | 과징금 부과기준, a table of penalty rates for government contractors | HWP 5 | 9 | One table that runs over nine pages, numbered conditions on the left and rates on the right |
+| law-forms/disclosure-ledger.hwp | 정보공개처리대장, a register of information disclosure requests | HWP 5 | 2 | A 13-column register with multi-level headers, filling-in notes on the back page |
+| law-forms/personal-data-file-sheet.hwp | 개인정보파일 상세내역서, a description sheet for a personal data file | HWP 5 | 1 | A 17-row form with row and column spans |
+| law-forms/software-project-record.hwp | 소프트웨어사업 수행 실적 증명서, a certificate of completed software projects | HWP 5 | 1 | A 27-row, 12-column grid with merged cells, a project list and notes |
+| law-forms/expenditure-resolution.hwp | 지출결의서, an expenditure approval form | HWP 5 | 1 | A 19-row, 8-column form with an approval grid, notes below the table |
+| law-forms/litigation-power-of-attorney.hwp | 소송대리인위임장, a power of attorney for litigation | HWP 5 | 1 | Running text with blanks and bracket checkboxes inside a table |
 | readasoft/math.hwpx | Practice math sheet | HWPX | 1 | Equations kept as equations, a simple table |
+| readasoft/math-linear-algebra.hwpx | Matrices and systems of equations | HWPX | 1 | 17 equations as LaTeX, equations inside a table |
+| readasoft/chemistry.hwpx | Chemical formulas and reactions | HWPX | 1 | 18 equations as LaTeX, formulas inside a table |
 | readasoft/plan.hwpx | Research plan | HWPX | 1 | Table with a bold header row, an equation in the text |
 | readasoft/news.hwp | Two-column newsletter | HWP 5 | 1 | Reading order across columns |
 | readasoft/report.hwp | Short report | HWP 5 | 1 | Numbered paragraphs, a simple table |
@@ -60,7 +67,7 @@ These three are from `readasoft/math.hwpx`:
 | `x = {-b +- sqrt {b ^{2} -4ac}} over {2a}` | `x = \frac{-b \pm \sqrt{b^{2} -4ac}}{2a}` |
 | `A = pmatrix {1 & 2 # 3 & 4}` | `A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}` |
 
-We wrote that sheet ourselves and compared all five of its equations with the original by eye. The checker reports do not measure what an equation means, so please open the original next to the output and compare them yourself.
+Matrices, determinants and systems of equations are in `readasoft/math-linear-algebra.hwpx`, and chemical formulas and reactions are in `readasoft/chemistry.hwpx`. We wrote these three documents ourselves and compared all 40 of their equations with the originals one by one. The checker reports do not measure what an equation means, so please open the original next to the output and compare them yourself.
 
 ## Reading the output
 
@@ -77,7 +84,7 @@ A few conventions show up in the Markdown:
 
 ## Where the originals come from
 
-The twenty forms in `law-forms/` were downloaded from the National Law Information Center (국가법령정보센터, law.go.kr). Each one is an attached form (별지 서식) or attached table (별표) of a ministerial or prime-ministerial ordinance. Under Article 7 of the Korean Copyright Act, statutes, ordinances and similar official texts are not protected works.
+The twenty-five forms in `law-forms/` were downloaded from the National Law Information Center (국가법령정보센터, law.go.kr). Each one is an attached form (별지 서식) or attached table (별표) of a ministerial or prime-ministerial ordinance, or of a rule of the National Election Commission (중앙선거관리위원회규칙). Under Article 7 of the Korean Copyright Act, statutes, ordinances and similar official texts are not protected works.
 
 | File | Statute (Korean name) | Form | Ordinance, effective date | law.go.kr form id |
 |---|---|---|---|---|
@@ -101,8 +108,13 @@ The twenty forms in `law-forms/` were downloaded from the National Law Informati
 | draft-document-1.hwp | 행정업무의 운영 및 혁신에 관한 규정 시행규칙 | 별지 제1호서식 | 행정안전부령 제408호, 2023-06-28 | 16123075 |
 | audit-report.hwp | 사학기관 재무ㆍ회계 규칙에 대한 특례규칙 | 별지 제9호서식 | 교육부령 제303호, 2023-06-01 | 15481559 |
 | penalty-criteria-table.hwp | 국가를 당사자로 하는 계약에 관한 법률 시행규칙 | 별표 4 | 재정경제부령 제59호, 2026-12-10 | 18687645 |
+| disclosure-ledger.hwp | 선거관리위원회 정보공개규칙 | 별지 제3호서식 | 중앙선거관리위원회규칙 제669호, 2026-10-23 | 18578443 |
+| personal-data-file-sheet.hwp | 선거관리위원회 개인정보 보호에 관한 규칙 | 별지 제2호서식 | 선거관리위원회규칙 제596호, 2024-03-15 | 16113177 |
+| software-project-record.hwp | 소프트웨어 진흥법 시행규칙 | 별지 제28호서식 | 과학기술정보통신부령 제149호, 2025-04-30 | 17188179 |
+| expenditure-resolution.hwp | 정치자금사무관리 규칙 | 별지 제35호서식 | 중앙선거관리위원회규칙 제662호, 2026-07-10 | 18290553 |
+| litigation-power-of-attorney.hwp | 국가를 당사자로 하는 소송에 관한 법률 시행규칙 | 별지 제33호서식 | 법무부령 제1128호, 2026-10-02 | 18492199 |
 
-The four files in `readasoft/` were written by us as samples. Their contents and figures are made up.
+The six files in `readasoft/` were written by us as samples. Their contents and figures are made up.
 
 ## Try it on your own files
 
@@ -111,11 +123,11 @@ The four files in `readasoft/` were written by us as samples. Their contents and
 
 ## Checker reports
 
-`reports/` has one report per document, made with the free check at [readasoft.com/audit.html](https://readasoft.com/audit.html?ref=gh) on 2026-12-24. The checker is built separately from the converter: it reads the original file as the answer key and measures, document by document, characters that could not be read, were missed or are wrong, table cells that were dropped, changes in meaning (cell placement, merges, reading order, lists) and broken table rows. Every report also lists what it does not measure yet, such as what an equation means or where some cells sit. A 0 next to those items means "not measured", not "none". Checker fingerprint: 867803a8db8aca0a.
+`reports/` has one report per document, made with the free check at [readasoft.com/audit.html](https://readasoft.com/audit.html?ref=gh) on 2026-12-28. The checker is built separately from the converter: it reads the original file as the answer key and measures, document by document, characters that could not be read, were missed or are wrong, table cells that were dropped, changes in meaning (cell placement, merges, reading order, lists) and broken table rows. Every report also lists what it does not measure yet, such as what an equation means or where some cells sit. A 0 next to those items means "not measured", not "none". Checker fingerprint: 2e16f347057031b5.
 
 The reports are in Korean. [reports/README.en.md](reports/README.en.md) goes through one of them in English, line by line.
 
-Result for this set: 24 of 24 documents with no defects found.
+Result for this set: 31 of 31 documents with no defects found.
 
 ## License
 
