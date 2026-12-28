@@ -4,7 +4,7 @@
 
 This repository holds a few Korean word-processor documents (HWP 5 and HWPX) and the Markdown that Reada produced from them. It is here so you can open an original next to its output and judge the result yourself. Equations typed in the file come out as [LaTeX](#equations).
 
-**[Try it on your own HWP file](https://readasoft.com/en/demo.html?ref=gh): up to 5 pages, no sign-up.** If your HWP files are scattered across a Windows PC, the free [Reada app](https://readasoft.com/en/app.html?ref=gh) finds and lists them (the app's interface is in Korean).
+**[Try it on your own HWP file](https://readasoft.com/en/hwp-to-markdown.html?ref=gh): up to 5 pages, no sign-up.** If your HWP files are scattered across a Windows PC, the free [Reada app](https://readasoft.com/en/app.html?ref=gh) finds and lists them (the app's interface is in Korean).
 
 This repository does not contain the converter, and the engine is not open source. More about the service: [readasoft.com](https://readasoft.com/en/?ref=gh).
 
@@ -120,7 +120,7 @@ The six files in `readasoft/` were written by us as samples. Their contents and 
 
 ## Try it on your own files
 
-- Convert: [readasoft.com/en/demo.html](https://readasoft.com/en/demo.html?ref=gh). Up to 5 pages without signing up, up to 300 pages with a free account. Files are deleted when the conversion finishes.
+- Convert: [readasoft.com/en/hwp-to-markdown.html](https://readasoft.com/en/hwp-to-markdown.html?ref=gh). Up to 5 pages without signing up, up to 300 pages with a free account. Files are deleted when the conversion finishes.
 - Output formats on the site: Markdown, JSON, HTML, XML, LaTeX. This repository only carries Markdown.
 
 ## Checker reports
