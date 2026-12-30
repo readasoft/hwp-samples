@@ -1,12 +1,16 @@
-# Reada sample conversions: Korean HWP/HWPX to Markdown
+# Korean HWP/HWPX to Markdown: sample conversions and accuracy benchmark
 
 [한국어](README.md)
 
-This repository holds a few Korean word-processor documents (HWP 5 and HWPX) and the Markdown that Reada produced from them. It is here so you can open an original next to its output and judge the result yourself. Equations typed in the file come out as [LaTeX](#equations).
+This repository holds 31 Korean word-processor documents (HWP 5 and HWPX, the Hancom Office formats) and the Markdown that Reada, a converter by ReadaSoft, produced from them. It is here so you can open an original next to its output and judge the result yourself before feeding Korean documents to an LLM or a RAG pipeline. Equations typed in the file come out as [LaTeX](#equations).
 
 **[Try it on your own HWP file](https://readasoft.com/en/hwp-to-markdown.html?ref=gh): up to 5 pages, no sign-up.** If your HWP files are scattered across a Windows PC, the free [Reada app](https://readasoft.com/en/app.html?ref=gh) finds and lists them (the app's interface is in Korean).
 
 This repository does not contain the converter, and the engine is not open source. More about the service: [readasoft.com](https://readasoft.com/en/?ref=gh).
+
+## Benchmark for HWP parsers and converters
+
+The [benchmark](benchmark/) folder has 99 Korean administrative-rule forms and tables with nested tables, merged cells, footnotes and equations, an answer key built from the original files, and a scoring script. You can score the Markdown from any HWP parser or converter with the same rules. The folder's notes are in Korean.
 
 ## What is in here
 
@@ -17,6 +21,7 @@ samples/
 reports/
   law-forms/   one checker report per document
   readasoft/
+benchmark/     99 documents, answer key and scoring script
 ```
 
 Each original sits next to a `.md` file with the same name. The Markdown is the converter's output exactly as the site returned it, with nothing edited by hand. When the converter changes we re-run the whole set; the last run was 2026-12-28.
