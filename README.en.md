@@ -12,6 +12,11 @@ This repository does not contain the converter, and the engine is not open sourc
 
 The [benchmark](benchmark/) folder has 99 Korean administrative-rule forms and tables with nested tables, merged cells, footnotes and equations, an answer key built from the original files, and a scoring script. You can score the Markdown from any HWP parser or converter with the same rules. The folder's notes are in Korean.
 
+Two more folders were added in January 2027, also with notes in Korean:
+
+- [benchmark-datagokr](benchmark-datagokr/): per-document scores for 1,004 HWP and HWPX files from Korea's public data portal (data.go.kr), converted with Reada. 99.33% of 2,314,261 table cells match the original in position and text after removing Reada's own annotation markers (97.58% with the markers left in).
+- [benchmark-public-markdown](benchmark-public-markdown/): 142 Markdown files that one Korean public institution published next to its HWPX originals. 99.9% of body characters are kept, but none of the 3,795 merged cells are marked as merged. These files were not converted with Reada.
+
 ## What is in here
 
 ```
@@ -22,6 +27,8 @@ reports/
   law-forms/   one checker report per document
   readasoft/
 benchmark/     99 documents, answer key and scoring script
+benchmark-datagokr/          scores for 1,004 public data portal documents
+benchmark-public-markdown/   142 published Markdown files compared with the originals
 ```
 
 Each original sits next to a `.md` file with the same name. The Markdown is the converter's output exactly as the site returned it, with nothing edited by hand. When the converter changes we re-run the whole set; the last run was 2026-12-28.
